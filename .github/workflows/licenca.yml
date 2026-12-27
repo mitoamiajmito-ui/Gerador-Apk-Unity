@@ -8,14 +8,18 @@ jobs:
     name: Gerar Arquivo ALF
     runs-on: ubuntu-latest
     steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
       - name: Gerar pedido de licenca
-        uses: game-ci/unity-request-activation-file@v2
+        uses: game-ci/unity-builder@v4
         with:
           unityVersion: 6000.2.6f2
+          targetPlatform: Android
+          manualLicensing: true
 
       - name: Salvar arquivo ALF
         uses: actions/upload-artifact@v4
         with:
           name: licenca-alf
           path: '*.alf'
-          
